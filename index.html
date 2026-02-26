@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Proceed With Caution</title>
+<style>
+body {
+margin:0;
+background:linear-gradient(135deg,#111,#1f1f1f);
+color:white;
+font-family:Arial, sans-serif;
+text-align:center;
+overflow:hidden;
+}
+
+/* Lock screen */
+#lockScreen {
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+/* Flash effect */
+#flash {
+position:fixed;
+width:100%;
+height:100%;
+background:white;
+opacity:0;
+pointer-events:none;
+z-index:20;
+transition:0.3s;
+}
+
+/* Main content */
+#mainContent {
+display:none;
+padding:40px;
+}
+
+/* Buttons */
+button {
+background:#ff4d6d;
+border:none;
+padding:12px 20px;
+margin:10px;
+color:white;
+font-size:16px;
+border-radius:25px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover {
+background:#ff1e4d;
+transform:scale(1.05);
+}
+
+/* Floating hearts */
+.heart {
+position:fixed;
+color:#ff4d6d;
+font-size:20px;
+animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+0% { transform:translateY(100vh); opacity:1; }
+100% { transform:translateY(-10vh); opacity:0; }
+}
+
+#response {
+margin-top:30px;
+font-size:18px;
+min-height:50px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="flash"></div>
+
+<div id="lockScreen">
+<h2>🔒 This page is locked</h2>
+<p>Sumeya must smile first... then press unlock 😌</p>
+<button onclick="unlock()">Unlock</button>
+</div>
+
+<div id="mainContent">
+<h1 id="typing"></h1>
+
+<p id="dynamicText"></p>
+
+<h3>Choose wisely, Sumeya:</h3>
+
+<button onclick="showResponse(1)">Be nice to Khalid 😌</button>
+<button onclick="showResponse(2)">Tease Khalid 😏</button>
+<button onclick="coffeeCountdown()">Take Khalid on a coffee date ☕</button>
+
+<div id="response"></div>
+</div>
+
+<audio id="bgMusic" autoplay loop>
+<source src="YOUR-MUSIC-FILE.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Hardcoded name
+let herName = "Sumeya";
+
+let message = "⚠️ WARNING " + herName + " ⚠️\nYou are about to interact with Khalid...";
+
+function typeWriter(text, i=0){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+setTimeout(function(){ typeWriter(text, i+1); }, 40);
+}
+}
+
+// Flash effect
+function cameraFlash(){
+let flash = document.getElementById("flash");
+flash.style.opacity = "1";
+setTimeout(()=>{ flash.style.opacity = "0"; },200);
+}
+
+// Unlock
+function unlock(){
+document.getElementById("lockScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+typeWriter(message);
+cameraFlash();
+document.getElementById("bgMusic").play();
+
+// Dynamic name text
+document.getElementById("dynamicText").innerHTML =
+herName + ", if I reply fast… I’m interested.<br>" +
+"If I tease you, " + herName + "… I probably like you.<br>" +
+"If I made this for you, " + herName + "… you’re kind of special.";
+
+// Floating hearts
+setInterval(createHeart, 500);
+}
+
+function createHeart(){
+let heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+document.body.appendChild(heart);
+setTimeout(()=>{ heart.remove(); },5000);
+}
+
+function showResponse(option){
+let response = document.getElementById("response");
+
+if(option === 1){
+response.innerHTML = herName + ", smart choice 😌 Khalid rewards good behavior.";
+}
+
+if(option === 2){
+response.innerHTML = "Oh " + herName + ", you like teasing? 😏 Khalid flirts back harder.";
+}
+}
+
+// Countdown before coffee message
+function coffeeCountdown(){
+let response = document.getElementById("response");
+let count = 3;
+response.innerHTML = "Thinking " + herName + "... " + count;
+
+let interval = setInterval(()=>{
+count--;
+if(count > 0){
+response.innerHTML = "Thinking " + herName + "... " + count;
+}else{
+clearInterval(interval);
+response.innerHTML = herName + ", bold move ☕ So when are we going?";
+}
+},1000);
+}
+
+</script>
+
+</body>
+</html>
